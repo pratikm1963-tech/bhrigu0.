@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>मातेश्वरी ज्योतिष पीठ 108.0</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #fcfbf9; margin: 0; padding: 15px; color: #2b2b2b; }
+        .dashboard-container { max-width: 420px; margin: 10px auto; background: #ffffff; border: 2px solid #6e260e; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .dashboard-header { background-color: #6e260e; color: #ffffff; text-align: center; padding: 15px; border-bottom: 3px solid #d4af37; }
+        .dashboard-header h2 { margin: 0; font-size: 19px; }
+        .dashboard-header p { margin: 5px 0 0 0; font-size: 12px; color: #f0e6d2; }
+        .form-body { padding: 15px; }
+        .form-group { margin-bottom: 14px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; color: #6e260e; font-size: 13px; }
+        .form-group input, .form-group select { width: 100%; padding: 10px; border: 1px solid #dcd6cd; border-radius: 4px; box-sizing: border-box; font-size: 14px; background-color: #ffffff; }
+        
+        /* तिथि और समय को आसान बनाने के लिए फ्लेक्स बॉक्स */
+        .row-inputs { display: flex; gap: 6px; }
+        .row-inputs input { text-align: center; padding: 10px 5px; }
+        
+        .submit-btn { width: 100%; background-color: #6e260e; color: white; border: 1px solid #d4af37; padding: 12px; font-size: 15px; font-weight: bold; border-radius: 4px; cursor: pointer; margin-top: 5px; }
+        .submit-btn:hover { background-color: #8a3316; }
+    </style>
+</head>
+<body>
+
+<div class="dashboard-container">
+    <div class="dashboard-header">
+        <h2>मातेश्वरी ज्योतिष पीठ 108.0</h2>
+        <p>विलेज-लेवल माइक्रो फलादेश इंजन</p>
+    </div>
+    
+    <form class="form-body" id="astrologyForm">
+        <div class="form-group">
+            <label for="jatak_name">जातक का नाम:</label>
+            <input type="text" id="jatak_name" placeholder="नाम दर्ज करें" required>
+        </div>
+        
+        <div class="form-group">
+            <label>जन्म तिथि (दिन / महीना / वर्ष):</label>
+            <div class="row-inputs">
+                <input type="text" id="dob_day" pattern="[0-9]*" inputmode="numeric" maxlength="2" placeholder="दिन (DD)" required>
+                <input type="text" id="dob_month" pattern="[0-9]*" inputmode="numeric" maxlength="2" placeholder="माह (MM)" required>
+                <input type="text" id="dob_year" pattern="[0-9]*" inputmode="numeric" maxlength="4" placeholder="वर्ष (YYYY)" required>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label>जन्म समय (घंटा : मिनट) और AM/PM:</label>
+            <div class="row-inputs">
+                <input type="text" id="tob_hour" pattern="[0-9]*" inputmode="numeric" maxlength="2" placeholder="घंटा (HH)" required>
+                <input type="text" id="tob_min" pattern="[0-9]*" inputmode="numeric" maxlength="2" placeholder="मिनट (MM)" required>
+                <select id="tob_ampm" style="width: auto;">
+                    <option value="AM">AM (सुबह)</option>
+                    <option value="PM">PM (शाम)</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="pincode">पिन कोड (Pin Code):</label>
+            <input type="text" id="pincode" pattern="[0-9]*" inputmode="numeric" maxlength="6" placeholder="6-अंकीय पिन कोड" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="mobile">जातक का मोबाइल नंबर:</label>
+            <input type="text" id="mobile" pattern="[0-9]*" inputmode="numeric" maxlength="10" placeholder="10-अंकीय नंबर" required>
+        </div>
+        
+        <button type="submit" class="submit-btn">फलादेश प्राप्त करें</button>
+    </form>
+</div>
+
+<script>
+    // इनपुट फील्ड्स में केवल नंबर टाइप होने देने के लिए सेफ्टी गार्ड
+    const numericInputs = ['dob_day', 'dob_month', 'dob_year', 'tob_hour', 'tob_min', 'pincode', 'mobile'];
+    numericInputs.forEach(id => {
+        document.getElementById(id).addEventListener('input', function() {
+            this.value = this.value.replace(/[^0-9]/g, '');
+        });
+    });
+
+    document.getElementById('astrologyForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        var name = document.getElementById('jatak_name').value;
+        var day = document.getElementById('dob_day').value;
+        var month = document.getElementById('dob_month').value;
+        var year = document.getElementById('dob_year').value;
+        var hour = document.getElementById('tob_hour').value;
+        var min = document.getElementById('tob_min').value;
+        var ampm = document.getElementById('tob_ampm').value;
+        var pincode = document.getElementById('pincode').value;
+        var mobile = document.getElementById('mobile').value;
+
+        // अपना मुख्य व्हाट्सएप नंबर यहाँ डालें (बिना किसी स्पेस या + के)
+        var myWhatsAppNumber = '919876543210'; 
+
+        // संदेश का सही फॉर्मेट
+        var message = "*मातेश्वरी ज्योतिष पीठ 108.0 - नया विवरण*\n" +
+                      "----------------------------------------\n" +
+                      "• *नाम:* " + name + "\n" +
+                      "• *जन्म तिथि:* " + day + "-" + month + "-" + year + "\n" +
+                      "• *जन्म समय:* " + hour + ":" + min + " " + ampm + "\n" +
+                      "• *पिन कोड:* " + pincode + "\n" +
+                      "• *जातक का मोबाइल:* " + mobile + "\n" +
+                      "----------------------------------------\n" +
+                      "कृपया इस डेटा के आधार पर विलेज-लेवल सूक्ष्म फलादेश जारी करें।";
+
+        var whatsappUrl = "https://wa.me/" + myWhatsAppNumber + "?text=" + encodeURIComponent(message);
+        window.open(whatsappUrl, '_blank');
+    </script>
+</body>
+</html>
